@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Mediação</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Cadastrar Mediação</h1>
+        <p>Preencha os dados para registrar uma nova mediação.</p>
+    </header>
+
+    <main>
+
+        <form action="/mediacoes" method="POST">
+
+            <input
+                type="hidden"
+                name="processo_id"
+                value="<%= processoId %>"
+            >
+
+            <div class="form-group">
+                <label for="data_inicio">Data de início da mediação</label>
+                <input
+                    type="date"
+                    id="data_inicio"
+                    name="data_inicio"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="numero_caso">Número do caso</label>
+                <input
+                    type="text"
+                    id="numero_caso"
+                    name="numero_caso"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="partes_mediandos">Partes mediandas</label>
+                <textarea
+                    id="partes_mediandos"
+                    name="partes_mediandos"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="resultado_mediacao">Resultado da mediação</label>
+                <select
+                    id="resultado_mediacao"
+                    name="resultado_mediacao"
+                    required
+                >
+                    <option value="">Selecione</option>
+                    <option value="Concluídos com acordo">
+                        Concluídos com acordo
+                    </option>
+                    <option value="Concluídos sem transformação">
+                        Concluídos sem transformação
+                    </option>
+                    <option value="Concluídos com parcial transformação">
+                        Concluídos com parcial transformação
+                    </option>
+                    <option value="Desistência com transformação">
+                        Desistência com transformação
+                    </option>
+                    <option value="Desistência sem transformação">
+                        Desistência sem transformação
+                    </option>
+                    <option value="Casos com êxito em mediação">
+                        Casos com êxito em mediação
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo_informacao_final">
+                    Tipo de informação final
+                </label>
+                <select
+                    id="tipo_informacao_final"
+                    name="tipo_informacao_final"
+                >
+                    <option value="">Selecione</option>
+                    <option value="Informação A">Informação A</option>
+                    <option value="Informação B">Informação B</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="link_informacao_final">
+                    Link da informação final
+                </label>
+                <input
+                    type="url"
+                    id="link_informacao_final"
+                    name="link_informacao_final"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="grupo">Grupo</label>
+                <input
+                    type="text"
+                    id="grupo"
+                    name="grupo"
+                    placeholder="Ex.: Grupo A, Grupo B..."
+                >
+            </div>
+
+            <button type="submit">Cadastrar mediação</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
