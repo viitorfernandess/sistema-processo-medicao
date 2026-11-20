@@ -3,7 +3,11 @@ import processosService from "../services/processos-service.js"
 const create = async (req, res) => {
     const processo = await processosService.create(req.body)
 
-    return res.status(201).json(processo)
+    if (processo.contatado === "Mediação") {
+        return res.redirect(`/mediacoes/novo/${processo.id}`)
+    }
+
+    return res.redirect("/")
 }
 
 const newForm = (req, res) => {
