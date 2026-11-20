@@ -4,5 +4,6 @@ import processosController from "../controllers/processos-controller.js"
 const router = Router()
 
 router.post("processos", processosController.create)
+router.get("/processos/novo", processosController.newForm)
 
 export default router

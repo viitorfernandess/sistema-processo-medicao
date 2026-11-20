@@ -6,6 +6,11 @@ const create = async (req, res) => {
     return res.status(201).json(processo)
 }
 
+const newForm = (req, res) => {
+    return res.render("cadastro-processo")
+}
+
 export default {
-    create
+    create,
+    newForm
 }
