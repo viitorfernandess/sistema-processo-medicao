@@ -1,4 +1,4 @@
-import processosService from "../services/processos-service"
+import processosService from "../services/processos-service.js"
 
 const create = async (req, res) => {
     const processo = await processosService.create(req.body)
