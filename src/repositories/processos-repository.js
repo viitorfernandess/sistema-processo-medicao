@@ -56,6 +56,21 @@ const create = async ({
     return result.rows[0]
 }
 
+const findByNumeroProcesso = async (numero_processo) => {
+    const query = `
+        SELECT *
+        FROM processos
+        WHERE numero_processo = $1
+    `
+
+    const values = [numero_processo]
+
+    const result = await database.query(query, values)
+
+    return result.rows[0]
+}
+
 export default {
-    create
+    create,
+    findByNumeroProcesso
 }
