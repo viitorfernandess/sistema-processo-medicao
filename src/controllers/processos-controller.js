@@ -1,6 +1,6 @@
 import processosService from "../services/processos-service"
 
-const create = async (requestAnimationFrame, res) => {
+const create = async (req, res) => {
     const processo = await processosService.create(req.body)
 
     return res.status(201).json(processo)
