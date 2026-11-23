@@ -1,3 +1,4 @@
+
 import processosRepository from "../repositories/processos-repository.js"
 
 const create = async (dadosProcesso) => {
@@ -11,9 +12,10 @@ const create = async (dadosProcesso) => {
 
     const dadosNormalizados = {
         ...dadosProcesso,
+        origem: dadosProcesso.origem || null,
         link_processo: dadosProcesso.link_processo || null,
-        link_informacao: dadosProcesso.link_informacao || null,
-        observacoes: dadosProcesso.observacoes || null,
+        link_informacao_a: dadosProcesso.link_informacao_a || null,
+        link_informacao_b: dadosProcesso.link_informacao_b || null,
         sis_digital: dadosProcesso.sis_digital || null,
         motivo_sem_exito: dadosProcesso.motivo_sem_exito || null
     }

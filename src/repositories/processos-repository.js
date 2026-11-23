@@ -1,13 +1,14 @@
+
 import database from "../config/database.js"
 
 const create = async ({
     registro_entrada,
+    origem,
     numero_processo,
     link_processo,
     partes,
-    tipo_informacao,
-    link_informacao,
-    observacoes,
+    link_informacao_a,
+    link_informacao_b,
     natureza_relacao,
     funcionario,
     sis_digital,
@@ -17,12 +18,12 @@ const create = async ({
     const query = `
         INSERT INTO processos (
             registro_entrada,
+            origem,
             numero_processo,
             link_processo,
             partes,
-            tipo_informacao,
-            link_informacao,
-            observacoes,
+            link_informacao_a,
+            link_informacao_b,
             natureza_relacao,
             funcionario,
             sis_digital,
@@ -38,12 +39,12 @@ const create = async ({
 
     const values = [
         registro_entrada,
+        origem,
         numero_processo,
         link_processo,
         partes,
-        tipo_informacao,
-        link_informacao,
-        observacoes,
+        link_informacao_a,
+        link_informacao_b,
         natureza_relacao,
         funcionario,
         sis_digital,

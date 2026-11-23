@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar Processo</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
 
     <header>
@@ -19,81 +20,42 @@
 
             <div class="form-group">
                 <label for="registro_entrada">Registro de entrada</label>
-                <input
-                    type="date"
-                    id="registro_entrada"
-                    name="registro_entrada"
-                    required
-                >
+                <input type="date" id="registro_entrada" name="registro_entrada" required>
+            </div>
+
+            <div class="form-group">
+                <label for="origem">Origem</label>
+                <input type="text" id="origem" name="origem" maxlength="150">
             </div>
 
             <div class="form-group">
                 <label for="numero_processo">Número do processo</label>
-                <input
-                    type="text"
-                    id="numero_processo"
-                    name="numero_processo"
-                    maxlength="100"
-                    required
-                >
+                <input type="text" id="numero_processo" name="numero_processo" maxlength="100" required>
             </div>
 
             <div class="form-group">
                 <label for="link_processo">Link do processo</label>
-                <input
-                    type="url"
-                    id="link_processo"
-                    name="link_processo"
-                >
+                <input type="text" id="link_processo" name="link_processo">
             </div>
 
             <div class="form-group">
                 <label for="partes">Partes</label>
-                <textarea
-                    id="partes"
-                    name="partes"
-                    required
-                ></textarea>
+                <textarea id="partes" name="partes" required></textarea>
             </div>
 
             <div class="form-group">
-                <label for="tipo_informacao">Tipo de informação</label>
-                <select
-                    id="tipo_informacao"
-                    name="tipo_informacao"
-                    required
-                >
-                    <option value="">Selecione</option>
-                    <option value="Informação A">Informação A</option>
-                    <option value="Informação B">Informação B</option>
-                </select>
+                <label for="link_informacao_a">Link da Informação A</label>
+                <input type="text" id="link_informacao_a" name="link_informacao_a">
             </div>
 
             <div class="form-group">
-                <label for="link_informacao">Link da informação</label>
-                <input
-                    type="url"
-                    id="link_informacao"
-                    name="link_informacao"
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="observacoes">Observações</label>
-                <textarea
-                    id="observacoes"
-                    name="observacoes"
-                    maxlength="300"
-                ></textarea>
+                <label for="link_informacao_b">Link da Informação B</label>
+                <input type="text" id="link_informacao_b" name="link_informacao_b">
             </div>
 
             <div class="form-group">
                 <label for="natureza_relacao">Natureza da relação</label>
-                <select
-                    id="natureza_relacao"
-                    name="natureza_relacao"
-                    required
-                >
+                <select id="natureza_relacao" name="natureza_relacao" required>
                     <option value="">Selecione</option>
                     <option value="Vizinhança">Vizinhança</option>
                     <option value="Familiar">Familiar</option>
@@ -107,11 +69,7 @@
 
             <div class="form-group">
                 <label for="funcionario">Funcionário responsável</label>
-                <select
-                    id="funcionario"
-                    name="funcionario"
-                    required
-                >
+                <select id="funcionario" name="funcionario" required>
                     <option value="">Selecione</option>
                     <option value="Sandra">Sandra</option>
                     <option value="Regina">Regina</option>
@@ -120,22 +78,13 @@
 
             <div class="form-group">
                 <label for="sis_digital">SIS Digital</label>
-                <input
-                    type="text"
-                    id="sis_digital"
-                    name="sis_digital"
-                    maxlength="100"
-                >
+                <input type="text" id="sis_digital" name="sis_digital" maxlength="100">
             </div>
 
             <div class="form-group">
                 <label for="contatado">Situação do contato</label>
-                <select
-                    id="contatado"
-                    name="contatado"
-                    required
-                >
-                    <option value="">Selecione</option>
+                <select id="contatado" name="contatado" required>
+                    <option value="Pendente" selected>Pendente</option>
                     <option value="Mediação">Mediação</option>
                     <option value="Caso sem êxito">Caso sem êxito</option>
                 </select>
@@ -143,10 +92,7 @@
 
             <div class="form-group" id="grupo-motivo" hidden>
                 <label for="motivo_sem_exito">Motivo sem êxito</label>
-                <select
-                    id="motivo_sem_exito"
-                    name="motivo_sem_exito"
-                >
+                <select id="motivo_sem_exito" name="motivo_sem_exito">
                     <option value="">Selecione</option>
                     <option value="Sem interesse">Sem interesse</option>
                     <option value="Situação momentânea resolvida">
@@ -164,4 +110,5 @@
     <script src="/js/cadastro-processo.js"></script>
 
 </body>
+
 </html>
