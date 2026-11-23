@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Processos</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Consultar Processos</h1>
+        <p>Consulte os processos cadastrados no sistema.</p>
+    </header>
+
+    <main>
+
+    <form action="/processos" method="GET" class="form-pesquisa">
+        <input
+            type="text"
+            name="busca"
+            placeholder="Digite o número ou ID do processo"
+        >
+
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <table>
+            <thead>
+                <tr>
+                    <th>Ordem</th>
+                    <th>Data de cadastro</th>
+                    <th>Número do processo</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% processos.forEach((processo, index) => { %>
+                    <tr>
+                        <td><%= String(index + 1).padStart(2, "0") %></td>
+                       <td><%= new Date(processo.registro_entrada).toLocaleDateString("pt-BR", { timeZone: "UTC" }) %></td>
+                        <td><%= processo.numero_processo %></td>
+                        <td><%= processo.contatado %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+    </main>
+
+</body>
+</html>

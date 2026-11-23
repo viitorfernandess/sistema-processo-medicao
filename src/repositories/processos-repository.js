@@ -71,7 +71,47 @@ const findByNumeroProcesso = async (numero_processo) => {
     return result.rows[0]
 }
 
+const findAll = async () => {
+    const query = `
+    SELECT
+    id, 
+    registro_entrada,
+    numero_processo,
+    contatado
+    FROM processos
+    ORDER BY id ASC
+    `
+
+    const result = await database.query(query)
+
+    return result.rows
+}
+
+const findBySearch = async (busca) => {
+    const query = `
+    SELECT
+    id,
+     registro_entrada,
+     numero_processo,
+     contatado
+     FROM processos
+     WHERE numero_processo ILIKE $1
+     OR id = $2
+     ORDER BY id ASC
+    `
+
+    const id = /^\d+$/.test(busca) ? Number(busca) : -1
+
+    const values = [`%${busca}%`, id]
+
+    const result = await database.query(query, values)
+
+    return result.rows
+}
+
 export default {
     create,
-    findByNumeroProcesso
+    findByNumeroProcesso,
+    findAll,
+    findBySearch
 }

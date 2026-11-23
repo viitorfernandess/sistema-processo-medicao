@@ -177,3 +177,78 @@ main form button:hover {
     height: 17px;
     cursor: pointer;
 }
+
+
+/* Tabela de consulta de processos */
+
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+main table th,
+main table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e1e6ec;
+}
+
+main table th {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+main table td {
+    font-size: 14px;
+}
+
+main table tbody tr:hover {
+    background-color: #f3f5f8;
+}
+
+main table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* Pesquisa de processos */
+
+.form-pesquisa {
+    display: flex;
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 0 25px 0;
+}
+
+.form-pesquisa input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd3dc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.form-pesquisa input:focus {
+    outline: none;
+    border-color: #1e3a5f;
+}
+
+.form-pesquisa button {
+    background-color: #1e3a5f;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-pesquisa button:hover {
+    background-color: #294f7c;
+}

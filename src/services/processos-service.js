@@ -25,6 +25,20 @@ const create = async (dadosProcesso) => {
     return processo
 }
 
+const findAll = async () => {
+    const processos = await processosRepository.findAll()
+
+    return processos
+}
+
+const findBySearch = async (busca) => {
+    const processos = await processosRepository.findBySearch(busca)
+
+    return processos
+}
+
 export default {
-    create
+    create,
+    findAll,
+    findBySearch
 }
