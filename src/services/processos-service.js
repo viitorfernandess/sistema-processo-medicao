@@ -37,8 +37,22 @@ const findBySearch = async (busca) => {
     return processos
 }
 
+const countAll = async () => {
+    const total = await processosRepository.countAll()
+
+    return total
+}
+
+const countInMediation = async () => {
+    const total = await processosRepository.countInMediation()
+
+    return total
+}
+
 export default {
     create,
     findAll,
-    findBySearch
+    findBySearch,
+    countAll,
+    countInMediation
 }
