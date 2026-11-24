@@ -8,5 +8,6 @@ router.get("/processos/novo", processosController.newForm)
 router.get("/processos/:id/editar", processosController.editForm)
 router.get("/processos", processosController.findAll)
 router.get("/processos/busca", processosController.findBySearch)
+router.post("/processos/:id/editar", processosController.update)
 
 export default router

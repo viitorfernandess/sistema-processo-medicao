@@ -51,10 +51,20 @@ const editForm = async (req, res) => {
     })
 }
 
+const update = async (req, res) => {
+    const id = req.params.id
+    const dadosProcesso = req.body
+
+    await processosService.update(id, dadosProcesso)
+
+    return res.redirect("/processos")
+}
+
 export default {
     create,
     newForm,
     findAll,
     findBySearch,
-    editForm
+    editForm,
+    update
 }

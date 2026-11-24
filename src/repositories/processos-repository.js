@@ -146,6 +146,60 @@ const findById = async (id) => {
     return result.rows[0]
 }
 
+const update = async (id, {
+    registro_entrada,
+    origem,
+    numero_processo,
+    link_processo,
+    partes,
+    link_informacao_a,
+    link_informacao_b,
+    natureza_relacao,
+    funcionario,
+    sis_digital,
+    contatado,
+    motivo_sem_exito
+}) => {
+    const query = `
+        UPDATE processos
+        SET
+            registro_entrada = $1,
+            origem = $2,
+            numero_processo = $3,
+            link_processo = $4,
+            partes = $5,
+            link_informacao_a = $6,
+            link_informacao_b = $7,
+            natureza_relacao = $8,
+            funcionario = $9,
+            sis_digital = $10,
+            contatado = $11,
+            motivo_sem_exito = $12
+        WHERE id = $13
+        RETURNING *
+    `
+
+    const values = [
+        registro_entrada,
+        origem,
+        numero_processo,
+        link_processo,
+        partes,
+        link_informacao_a,
+        link_informacao_b,
+        natureza_relacao,
+        funcionario,
+        sis_digital,
+        contatado,
+        motivo_sem_exito,
+        id
+    ]
+
+    const result = await database.query(query, values)
+
+    return result.rows[0]
+}
+
 export default {
     create,
     findByNumeroProcesso,
@@ -153,5 +207,6 @@ export default {
     findBySearch,
     countAll,
     countInMediation,
-    findById
+    findById,
+    update
 }

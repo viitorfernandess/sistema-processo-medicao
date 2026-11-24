@@ -253,3 +253,17 @@ main table tbody tr:last-child td {
 .form-pesquisa button:hover {
     background-color: #294f7c;
 }
+
+.btn-editar {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-editar:hover {
+    background-color: #1d4ed8;
+}
