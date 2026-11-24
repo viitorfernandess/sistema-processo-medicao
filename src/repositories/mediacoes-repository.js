@@ -1,3 +1,5 @@
+import database from "../config/database.js"
+
 const findByProcessoId = async (processoId) => {
     const query = `
     SELECT *
@@ -15,6 +17,7 @@ const create = async (dadosMediacao) => {
     const query = `
         INSERT INTO mediacoes (
             processo_id,
+            numero_caso,
             data_inicio,
             partes_mediandos,
             resultado_mediacao,
@@ -22,12 +25,13 @@ const create = async (dadosMediacao) => {
             link_informacao_final,
             grupo
         )
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
         RETURNING *
     `
 
     const values = [
         dadosMediacao.processo_id,
+        dadosMediacao.numero_caso,
         dadosMediacao.data_inicio,
         dadosMediacao.partes_mediandos,
         dadosMediacao.resultado_mediacao,

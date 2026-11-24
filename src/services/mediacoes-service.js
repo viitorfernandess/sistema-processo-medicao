@@ -6,6 +6,13 @@ const findByProcessoId = async (processoId) => {
     return mediacao
 }
 
+const create = async (dadosMediacao) => {
+    const mediacao = await mediacoesRepository.create(dadosMediacao)
+
+    return mediacao
+}
+
 export default {
-    findByProcessoId
+    findByProcessoId,
+    create
 }
