@@ -60,11 +60,20 @@ const update = async (req, res) => {
     return res.redirect("/processos")
 }
 
+const deleteById = async (req, res) => {
+    const id = req.params.id
+
+    await processosService.deleteById(id)
+
+    return res.redirect("/processos")
+}
+
 export default {
     create,
     newForm,
     findAll,
     findBySearch,
     editForm,
-    update
+    update,
+    deleteById
 }

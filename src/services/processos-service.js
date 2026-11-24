@@ -79,6 +79,12 @@ const findById = async (id) => {
     return processo
 }
 
+const deleteById = async (id) => {
+    const processo = await processosRepository.deleteById(id)
+
+    return processo
+}
+
 export default {
     create,
     findAll,
@@ -86,5 +92,6 @@ export default {
     countAll,
     countInMediation,
     findById,
-    update
+    update,
+    deleteById
 }

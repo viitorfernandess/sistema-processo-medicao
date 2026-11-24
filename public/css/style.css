@@ -140,7 +140,7 @@ main form {
     display: none !important;
 }
 
-main form button {
+main form:not(.form-exclusao) button {
     background-color: #1e3a5f;
     color: white;
     border: none;
@@ -266,4 +266,31 @@ main table tbody tr:last-child td {
 
 .btn-editar:hover {
     background-color: #1d4ed8;
+}
+
+.btn-excluir {
+    display: inline-block;
+    width: auto;
+    background-color: #dc2626;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-excluir:hover {
+    background-color: #b91c1c;
+}
+
+main form.form-exclusao {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    display: inline;
 }

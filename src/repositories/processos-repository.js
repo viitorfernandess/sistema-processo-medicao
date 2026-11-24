@@ -200,6 +200,20 @@ const update = async (id, {
     return result.rows[0]
 }
 
+const deleteById = async (id) => {
+    const query = `
+    DELETE FROM processos
+    WHERE id = $1
+    RETURNING *
+    `
+
+    const values = [id]
+
+    const result = await database.query(query,values)
+
+    return result.rows[0]
+}
+
 export default {
     create,
     findByNumeroProcesso,
@@ -208,5 +222,6 @@ export default {
     countAll,
     countInMediation,
     findById,
-    update
+    update,
+    deleteById
 }
