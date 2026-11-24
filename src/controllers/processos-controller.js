@@ -11,7 +11,9 @@ const create = async (req, res) => {
 }
 
 const newForm = (req, res) => {
-    return res.render("cadastro-processo")
+    return res.render("cadastro-processo", {
+        processo: {}
+    })
 }
 
 const findAll = async (req, res) => {
@@ -35,9 +37,24 @@ const findBySearch = async (req, res) => {
     })
 }
 
+const editForm = async (req, res) => {
+    const id = req.params.id
+
+    const processo = await processosService.findById(id)
+
+    if (!processo) {
+        return res.redirect("/processos")
+    }
+
+    return res.render("cadastro-processo", {
+        processo
+    })
+}
+
 export default {
     create,
     newForm,
     findAll,
-    findBySearch
+    findBySearch,
+    editForm
 }

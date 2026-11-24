@@ -132,11 +132,26 @@ const countInMediation = async () => {
     return result.rows[0].count
 }
 
+const findById = async (id) => {
+    const query = `
+    SELECT *
+    FROM processos
+    WHERE id = $1
+    `
+
+    const values = [id]
+
+    const result = await database.query(query, values)
+
+    return result.rows[0]
+}
+
 export default {
     create,
     findByNumeroProcesso,
     findAll,
     findBySearch,
     countAll,
-    countInMediation
+    countInMediation,
+    findById
 }

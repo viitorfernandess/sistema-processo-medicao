@@ -11,100 +11,136 @@
 <body>
 
     <header>
-        <h1>Cadastrar Processo</h1>
-        <p>Preencha os dados para registrar um novo processo.</p>
+        <% if (processo.id) { %>
+            <h1>Editar Processo</h1>
+            <p>Altere os dados do processo cadastrado.</p>
+            <% } else { %>
+                <h1>Cadastrar Processo</h1>
+                <p>Preencha os dados para registrar um novo processo.</p>
+                <% } %>
     </header>
 
-    <main>
+   <main>
+    <% if (processo.id) { %>
+        <form action="/processos/<%= processo.id %>/editar" method="POST">
+    <% } else { %>
         <form action="/processos" method="POST">
+    <% } %>
 
-            <div class="form-group">
-                <label for="registro_entrada">Registro de entrada</label>
-                <input type="date" id="registro_entrada" name="registro_entrada" required>
-            </div>
+    <%
+        let dataEntrada = ""
 
-            <div class="form-group">
-                <label for="origem">Origem</label>
-                <input type="text" id="origem" name="origem" maxlength="150">
-            </div>
+        if (processo.registro_entrada) {
+            dataEntrada = new Date(processo.registro_entrada)
+                .toISOString()
+                .split("T")[0]
+        }
+    %>
 
-            <div class="form-group">
-                <label for="numero_processo">Número do processo</label>
-                <input type="text" id="numero_processo" name="numero_processo" maxlength="100" required>
-            </div>
+    <div class="form-group">
+        <label for="registro_entrada">Registro de entrada</label>
+        <input type="date" id="registro_entrada" name="registro_entrada" value="<%= dataEntrada %>" required>
+    </div>
 
-            <div class="form-group">
-                <label for="link_processo">Link do processo</label>
-                <input type="text" id="link_processo" name="link_processo">
-            </div>
+                                <div class="form-group">
+                                    <label for="origem">Origem</label>
+                                    <input type="text" id="origem" name="origem" value="<%= processo.origem || '' %>" maxlength="150">
+                                </div>
 
-            <div class="form-group">
-                <label for="partes">Partes</label>
-                <textarea id="partes" name="partes" required></textarea>
-            </div>
+                                <div class="form-group">
+                                    <label for="numero_processo">Número do processo</label>
+                                    <input type="text" id="numero_processo" name="numero_processo" value="<%= processo.numero_processo || '' %>"
+                                        maxlength="100" required>
+                                </div>
 
-            <div class="form-group">
-                <label for="link_informacao_a">Link da Informação A</label>
-                <input type="text" id="link_informacao_a" name="link_informacao_a">
-            </div>
+                                <div class="form-group">
+                                    <label for="link_processo">Link do processo</label>
+                                    <input type="text" id="link_processo" name="link_processo" value="<%= processo.link_processo || '' %>">
+                                </div>
 
-            <div class="form-group">
-                <label for="link_informacao_b">Link da Informação B</label>
-                <input type="text" id="link_informacao_b" name="link_informacao_b">
-            </div>
+                                <div class="form-group">
+                                    <label for="partes">Partes</label>
+                                    <textarea id="partes" name="partes" required><%= processo.partes || '' %></textarea>
+                                </div>
 
-            <div class="form-group">
-                <label for="natureza_relacao">Natureza da relação</label>
-                <select id="natureza_relacao" name="natureza_relacao" required>
-                    <option value="">Selecione</option>
-                    <option value="Vizinhança">Vizinhança</option>
-                    <option value="Familiar">Familiar</option>
-                    <option value="Idoso">Idoso</option>
-                    <option value="Outro">Outro</option>
-                    <option value="Vizinhança e Familiar">
-                        Vizinhança e Familiar
-                    </option>
-                </select>
-            </div>
+                                <div class="form-group">
+                                    <label for="link_informacao_a">Link da Informação A</label>
+                                    <input type="text" id="link_informacao_a" name="link_informacao_a" value="<%= processo.link_informacao_a || '' %>">
+                                </div>
 
-            <div class="form-group">
-                <label for="funcionario">Funcionário responsável</label>
-                <select id="funcionario" name="funcionario" required>
-                    <option value="">Selecione</option>
-                    <option value="Sandra">Sandra</option>
-                    <option value="Regina">Regina</option>
-                </select>
-            </div>
+                                <div class="form-group">
+                                    <label for="link_informacao_b">Link da Informação B</label>
+                                    <input type="text" id="link_informacao_b" name="link_informacao_b" value="<%= processo.link_informacao_b || '' %>">
+                                </div>
 
-            <div class="form-group">
-                <label for="sis_digital">SIS Digital</label>
-                <input type="text" id="sis_digital" name="sis_digital" maxlength="100">
-            </div>
+                                <div class="form-group">
+                                    <label for="natureza_relacao">Natureza da relação</label>
+                                    <select id="natureza_relacao" name="natureza_relacao" required>
+                                        <option value="">Selecione</option>
+                                        <option value="Vizinhança" <% if (processo.natureza_relacao === "Vizinhança") { %>selected<% } %>>Vizinhança</option>
+                                        <option value="Familiar" <% if (processo.natureza_relacao === "Familiar") { %>selected<% } %>>Familiar</option>
+                                        <option value="Idoso" <% if (processo.natureza_relacao === "Idoso") { %>selected<% } %>>Idoso</option>
+                                        <option value="Outro" <% if (processo.natureza_relacao === "Outro") { %>selected<% } %>>Outro</option>
+                                        <option value="Vizinhança e Familiar" <% if (processo.natureza_relacao==="Vizinhança e Familiar" ) { %>selected<% } %>>
+                                                Vizinhança e Familiar
+                                        </option>
+                                    </select>
+                                </div>
 
-            <div class="form-group">
-                <label for="contatado">Situação do contato</label>
-                <select id="contatado" name="contatado" required>
-                    <option value="Pendente" selected>Pendente</option>
-                    <option value="Mediação">Mediação</option>
-                    <option value="Caso sem êxito">Caso sem êxito</option>
-                </select>
-            </div>
+                                <div class="form-group">
+                                    <label for="funcionario">Funcionário responsável</label>
+                                    <select id="funcionario" name="funcionario" required>
+                                        <option value="">Selecione</option>
+                                        <option value="Sandra" <% if (processo.funcionario==="Sandra" ) { %>selected<% } %>>Sandra</option>
+                                        <option value="Regina" <% if (processo.funcionario==="Regina" ) { %>selected<% } %>>Regina</option>
+                                    </select>
+                                </div>
 
-            <div class="form-group" id="grupo-motivo" hidden>
-                <label for="motivo_sem_exito">Motivo sem êxito</label>
-                <select id="motivo_sem_exito" name="motivo_sem_exito">
-                    <option value="">Selecione</option>
-                    <option value="Sem interesse">Sem interesse</option>
-                    <option value="Situação momentânea resolvida">
-                        Situação momentânea resolvida
-                    </option>
-                    <option value="Não localizados">Não localizados</option>
-                </select>
-            </div>
+                                <div class="form-group">
+                                    <label for="sis_digital">SIS Digital</label>
+                                    <input type="text" id="sis_digital" name="sis_digital" value="<%= processo.sis_digital || '' %>" maxlength="100">
+                                </div>
 
-            <button type="submit">Cadastrar processo</button>
+                                <div class="form-group">
+                                    <label for="contatado">Situação do contato</label>
+                                    <select id="contatado" name="contatado" required>
+                                        <option value="Pendente" <% if (processo.contatado==="Pendente" || !processo.contatado) { %>selected<% } %>>Pendente
+                                        </option>
+                                        <option value="Mediação" <% if (processo.contatado==="Mediação" ) { %>selected<% } %>>Mediação</option>
+                                        <option value="Caso sem êxito" <% if (processo.contatado==="Caso sem êxito" ) { %>selected<% } %>>Caso sem êxito
+                                        </option>
+                                    </select>
+                                </div>
 
-        </form>
+                                <div class="form-group" id="grupo-motivo" hidden>
+                                    <label for="motivo_sem_exito">Motivo sem êxito</label>
+                                    <select id="motivo_sem_exito" name="motivo_sem_exito">
+                                        <option value="">Selecione</option>
+                                        
+                                        <option value="Sem interesse" <% if (processo.motivo_sem_exito==="Sem interesse" ) { %>selected<% } %>>
+                                                Sem interesse
+                                        </option>
+                                        
+                                        <option value="Situação momentânea resolvida" <% if (processo.motivo_sem_exito==="Situação momentânea resolvida" ) { %>
+                                            selected<% } %>>
+                                                Situação momentânea resolvida
+                                        </option>
+                                        
+                                        <option value="Não localizados" <% if (processo.motivo_sem_exito==="Não localizados" ) { %>selected<% } %>>
+                                                Não localizados
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <button type="submit">
+                                    <% if (processo.id) { %>
+                                        Salvar alterações
+                                        <% } else { %>
+                                            Cadastrar processo
+                                            <% } %>
+                                </button>
+
+                    </form>
     </main>
 
     <script src="/js/cadastro-processo.js"></script>

@@ -49,10 +49,17 @@ const countInMediation = async () => {
     return total
 }
 
+const findById = async (id) => {
+    const processo = await processosRepository.findById(id)
+
+    return processo
+}
+
 export default {
     create,
     findAll,
     findBySearch,
     countAll,
-    countInMediation
+    countInMediation,
+    findById
 }
