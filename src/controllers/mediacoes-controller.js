@@ -1,3 +1,5 @@
+import mediacoesService from "../services/mediacoes-service.js"
+
 const newForm = (req, res) => {
     const processoId  =req.params.processoId
 

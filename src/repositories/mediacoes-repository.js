@@ -1,0 +1,47 @@
+const findByProcessoId = async (processoId) => {
+    const query = `
+    SELECT *
+    FROM mediacoes 
+    WHERE processo_id = $1
+    `
+    const values = [processoId]
+
+    const result = await database.query(query, values)
+
+    return result.rows[0]
+}
+
+const create = async (dadosMediacao) => {
+    const query = `
+        INSERT INTO mediacoes (
+            processo_id,
+            data_inicio,
+            partes_mediandos,
+            resultado_mediacao,
+            tipo_informacao_final,
+            link_informacao_final,
+            grupo
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        RETURNING *
+    `
+
+    const values = [
+        dadosMediacao.processo_id,
+        dadosMediacao.data_inicio,
+        dadosMediacao.partes_mediandos,
+        dadosMediacao.resultado_mediacao,
+        dadosMediacao.tipo_informacao_final,
+        dadosMediacao.link_informacao_final,
+        dadosMediacao.grupo
+    ]
+
+    const result = await database.query(query, values)
+
+    return result.rows[0]
+}
+
+export default {
+    findByProcessoId,
+    create,
+}
