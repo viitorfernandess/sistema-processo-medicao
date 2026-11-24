@@ -22,8 +22,22 @@ const findAll = async (req, res) => {
     })
 }
 
+const findBySearch = async (req, res) => {
+    const busca = req.query.busca
+
+    if (!busca) {
+        return res.redirect("/processos")
+    }
+    const processos = await processosService.findBySearch(busca)
+
+    return res.render("consultar-processos", {
+        processos
+    })
+}
+
 export default {
     create,
     newForm,
-    findAll
+    findAll,
+    findBySearch
 }

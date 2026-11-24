@@ -6,5 +6,6 @@ const router = Router()
 router.post("/processos", processosController.create)
 router.get("/processos/novo", processosController.newForm)
 router.get("/processos", processosController.findAll)
+router.get("/processos/busca", processosController.findBySearch)
 
 export default router
