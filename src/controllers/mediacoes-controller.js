@@ -17,7 +17,8 @@ const newForm = async (req, res) => {
     }
 
     return res.render("cadastro-mediacao", {
-        processoId
+        processoId,
+        mediacao: null
     })
 }
 
@@ -29,7 +30,30 @@ const create = async (req, res) => {
     return res.redirect("/processos")
 }
 
+const editForm = async (req, res) => {
+    const id = req.params.id
+
+    const mediacao = await mediacoesService.findById(id)
+
+    if (!mediacao) {
+        return res.redirect("/ processos")
+    }
+
+    return res.render("cadastro-mediacao", {
+        mediacao,
+        processoId: mediacao.processo_id
+    })
+}
+
+const update = async (req, res) => {
+    const id = req.params.id
+    const dadosMediacao = req.body
+}
+
+
 export default {
     newForm,
-    create
+    create,
+    editForm,
+    update
 }

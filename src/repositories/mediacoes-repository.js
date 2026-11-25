@@ -76,8 +76,23 @@ const update = async (id, dadosMediacao) => {
     return result.rows[0]
 }
 
+const findById = async (id) => {
+    const query = `
+SELECT *
+FROM mediacoes
+WHERE id = $1
+`
+
+    const values = [id]
+
+    const result = await database.query(query, values)
+
+    return result.rows[0]
+}
+
 export default {
     findByProcessoId,
     create,
-    update
+    update,
+    findById
 }

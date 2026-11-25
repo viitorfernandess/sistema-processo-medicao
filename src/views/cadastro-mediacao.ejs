@@ -10,13 +10,13 @@
 <body>
 
     <header>
-        <h1>Cadastrar Mediação</h1>
+        <h1><%= mediacao ? "Editar Mediação" : "Cadastrar Mediação" %></h1>
         <p>Preencha os dados para registrar uma nova mediação.</p>
     </header>
 
     <main>
 
-        <form action="/mediacoes" method="POST">
+        <form action="<%= mediacao ? `/mediacoes/${mediacao.id}/editar` : '/mediacoes' %>" method="POST">
 
             <input
                 type="hidden"
@@ -26,73 +26,82 @@
 
             <div class="form-group">
                 <label for="data_inicio">Data de início da mediação</label>
-                <input
-                    type="date"
-                    id="data_inicio"
-                    name="data_inicio"
-                    required
-                >
+                <input type="date" id="data_inicio" name="data_inicio"
+                    value="<%= mediacao ? mediacao.data_inicio.toISOString().split('T')[0] : '' %>" required>
             </div>
 
             <div class="form-group">
                 <label for="numero_caso">Número do caso</label>
-                <input
-                    type="text"
-                    id="numero_caso"
-                    name="numero_caso"
-                    maxlength="100"
-                    required
-                >
+                <input type="text" id="numero_caso" name="numero_caso" maxlength="100"
+                    value="<%= mediacao ? mediacao.numero_caso : '' %>" required>
             </div>
 
             <div class="form-group">
-                <label for="partes_mediandos">Partes mediandas</label>
-                <textarea
-                    id="partes_mediandos"
-                    name="partes_mediandos"
-                    required
-                ></textarea>
+                <label for="partes_mediandos">Partes</label>
+                <textarea id="partes_mediandos" name="partes_mediandos"
+                    required><%= mediacao ? mediacao.partes_mediandos : '' %></textarea>
             </div>
 
             <div class="form-group">
-                <label for="resultado_mediacao">Resultado da mediação</label>
-                <select
-                    id="resultado_mediacao"
-                    name="resultado_mediacao"
-                >
-                    <option value="">Selecione</option>
-                    <option value="Concluídos com acordo">
-                        Concluídos com acordo
-                    </option>
-                    <option value="Concluídos sem transformação">
-                        Concluídos sem transformação
-                    </option>
-                    <option value="Concluídos com parcial transformação">
-                        Concluídos com parcial transformação
-                    </option>
-                    <option value="Desistência com transformação">
-                        Desistência com transformação
-                    </option>
-                    <option value="Desistência sem transformação">
-                        Desistência sem transformação
-                    </option>
-                    <option value="Casos com êxito em mediação">
-                        Casos com êxito em mediação
-                    </option>
-                </select>
-            </div>
+    <label for="resultado_mediacao">Resultado da mediação</label>
+    <select
+        id="resultado_mediacao"
+        name="resultado_mediacao"
+    >
+        <option value="">Selecione</option>
 
+        <option value="Concluídos com acordo"
+            <%= mediacao && mediacao.resultado_mediacao === "Concluídos com acordo" ? "selected" : "" %>>
+            Concluídos com acordo
+        </option>
+
+        <option value="Concluídos sem transformação"
+            <%= mediacao && mediacao.resultado_mediacao === "Concluídos sem transformação" ? "selected" : "" %>>
+            Concluídos sem transformação
+        </option>
+
+        <option value="Concluídos com parcial transformação"
+            <%= mediacao && mediacao.resultado_mediacao === "Concluídos com parcial transformação" ? "selected" : "" %>>
+            Concluídos com parcial transformação
+        </option>
+
+        <option value="Desistência com transformação"
+            <%= mediacao && mediacao.resultado_mediacao === "Desistência com transformação" ? "selected" : "" %>>
+            Desistência com transformação
+        </option>
+
+        <option value="Desistência sem transformação"
+            <%= mediacao && mediacao.resultado_mediacao === "Desistência sem transformação" ? "selected" : "" %>>
+            Desistência sem transformação
+        </option>
+
+        <option value="Casos com êxito em mediação"
+            <%= mediacao && mediacao.resultado_mediacao === "Casos com êxito em mediação" ? "selected" : "" %>>
+            Casos com êxito em mediação
+        </option>
+    </select>
+</div>
             <div class="form-group">
-                <label for="tipo_informacao_final">
-                    Tipo de informação final
-                </label>
-                <select
-                    id="tipo_informacao_final"
-                    name="tipo_informacao_final"
-                >
-                    <option value="">Selecione</option>
-                    <option value="Informação A">Informação A</option>
-                    <option value="Informação B">Informação B</option>
+    <label for="tipo_informacao_final">
+        Tipo de informação final
+    </label>
+    <select
+        id="tipo_informacao_final"
+        name="tipo_informacao_final"
+    >
+        <option value="">Selecione</option>
+
+        <option value="Informação A"
+            <%= mediacao && mediacao.tipo_informacao_final === "Informação A" ? "selected" : "" %>>
+            Informação A
+        </option>
+
+        <option value="Informação B"
+            <%= mediacao && mediacao.tipo_informacao_final === "Informação B" ? "selected" : "" %>>
+            Informação B
+        </option>
+    </select>
+</div>
                 </select>
             </div>
 
@@ -100,24 +109,19 @@
                 <label for="link_informacao_final">
                     Link da informação final
                 </label>
-                <input
-                    type="url"
-                    id="link_informacao_final"
-                    name="link_informacao_final"
-                >
+                <input type="url" id="link_informacao_final" name="link_informacao_final"
+                    value="<%= mediacao ? mediacao.link_informacao_final || '' : '' %>">
             </div>
 
             <div class="form-group">
                 <label for="grupo">Grupo</label>
-                <input
-                    type="text"
-                    id="grupo"
-                    name="grupo"
-                    placeholder="Ex.: Grupo A, Grupo B..."
-                >
+                <input type="text" id="grupo" name="grupo" placeholder="Ex.: Grupo A, Grupo B..."
+                    value="<%= mediacao ? mediacao.grupo || '' : '' %>">
             </div>
 
-            <button type="submit">Cadastrar mediação</button>
+            <button type="submit">
+                <%= mediacao ? "Salvar alterações" : "Cadastrar Mediação" %>
+            </button>
 
         </form>
 

@@ -30,8 +30,15 @@ const update = async (id, dadosMediacao) => {
     return mediacao
 }
 
+const findById = async (id) => {
+    const mediacao = await mediacoesRepository.findById(id)
+
+    return mediacao
+}
+
 export default {
     findByProcessoId,
     create,
-    update
+    update,
+    findById
 }
