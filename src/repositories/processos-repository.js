@@ -74,12 +74,15 @@ const findByNumeroProcesso = async (numero_processo) => {
 const findAll = async () => {
     const query = `
     SELECT
-    id, 
-    registro_entrada,
-    numero_processo,
-    contatado
+        processos.id,
+        processos.registro_entrada,
+        processos.numero_processo,
+        processos.contatado,
+        mediacoes.id AS mediacao_id
     FROM processos
-    ORDER BY id ASC
+    LEFT JOIN mediacoes
+        ON processos.id = mediacoes.processo_id
+    ORDER BY processos.id ASC
     `
 
     const result = await database.query(query)
@@ -90,14 +93,17 @@ const findAll = async () => {
 const findBySearch = async (busca) => {
     const query = `
     SELECT
-    id,
-     registro_entrada,
-     numero_processo,
-     contatado
-     FROM processos
-     WHERE numero_processo ILIKE $1
-     OR id = $2
-     ORDER BY id ASC
+        processos.id,
+        processos.registro_entrada,
+        processos.numero_processo,
+        processos.contatado,
+        mediacoes.id AS mediacao_id
+    FROM processos
+    LEFT JOIN mediacoes
+        ON processos.id = mediacoes.processo_id
+    WHERE processos.numero_processo ILIKE $1
+    OR processos.id = $2
+    ORDER BY processos.id ASC
     `
 
     const id = /^\d+$/.test(busca) ? Number(busca) : -1
