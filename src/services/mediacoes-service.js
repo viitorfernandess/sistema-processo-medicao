@@ -18,7 +18,20 @@ const create = async (dadosMediacao) => {
     return mediacao
 }
 
+const update = async (id, dadosMediacao) => {
+    const dadosNormalizados = {
+        ...dadosMediacao,
+        resultado_mediacao: dadosMediacao.resultado_mediacao || null,
+        tipo_informacao_final: dadosMediacao.tipo_informacao_final || null
+    }
+
+    const mediacao = await mediacoesRepository.update(id, dadosNormalizados)
+
+    return mediacao
+}
+
 export default {
     findByProcessoId,
-    create
+    create,
+    update
 }

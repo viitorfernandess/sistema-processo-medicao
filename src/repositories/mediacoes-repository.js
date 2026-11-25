@@ -45,7 +45,39 @@ const create = async (dadosMediacao) => {
     return result.rows[0]
 }
 
+const update = async (id, dadosMediacao) => {
+    const query = `
+    UPDATE mediacoes
+    SET
+        numero_caso = $1,
+        data_inicio = $2,
+        partes_mediandos = $3,
+        resultado_mediacao = $4,
+        tipo_informacao_final = $5,
+        link_informacao_final = $6,
+        grupo = $7
+    WHERE id = $8
+    RETURNING *
+`
+
+    const values = [
+        dadosMediacao.numero_caso,
+        dadosMediacao.data_inicio,
+        dadosMediacao.partes_mediandos,
+        dadosMediacao.resultado_mediacao,
+        dadosMediacao.tipo_informacao_final,
+        dadosMediacao.link_informacao_final,
+        dadosMediacao.grupo,
+        id
+    ]
+
+    const result = await database.query(query, values)
+
+    return result.rows[0]
+}
+
 export default {
     findByProcessoId,
     create,
+    update
 }
