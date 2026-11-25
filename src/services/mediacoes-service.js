@@ -7,7 +7,13 @@ const findByProcessoId = async (processoId) => {
 }
 
 const create = async (dadosMediacao) => {
-    const mediacao = await mediacoesRepository.create(dadosMediacao)
+    const dadosNormalizados = {
+        ...dadosMediacao,
+        resultado_mediacao: dadosMediacao.resultado_mediacao || null,
+        tipo_informacao_final: dadosMediacao.tipo_informacao_final || null
+    }
+
+    const mediacao = await mediacoesRepository.create(dadosNormalizados)
 
     return mediacao
 }

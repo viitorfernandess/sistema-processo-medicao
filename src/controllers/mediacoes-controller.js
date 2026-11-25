@@ -21,6 +21,15 @@ const newForm = async (req, res) => {
     })
 }
 
+const create = async (req, res) => {
+    const dadosMediacao = req.body
+
+    const mediacao = await mediacoesService.create(dadosMediacao)
+
+    return res.redirect("/processos")
+}
+
 export default {
-    newForm
+    newForm,
+    create
 }
