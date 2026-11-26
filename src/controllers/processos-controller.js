@@ -55,7 +55,11 @@ const update = async (req, res) => {
     const id = req.params.id
     const dadosProcesso = req.body
 
-    await processosService.update(id, dadosProcesso)
+   const processo = await processosService.update(id, dadosProcesso)
+
+    if (processo.contatado === "Mediação") {
+        return res.redirect(`/mediacoes/novo/${processo.id}`)
+    }
 
     return res.redirect("/processos")
 }
