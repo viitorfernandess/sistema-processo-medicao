@@ -2,6 +2,7 @@ import express from "express"
 import homeRoutes from "./routes/home-routes.js"
 import processosRoutes from "./routes/processos-routes.js"
 import mediacoesRoutes from "./routes/mediacoes-routes.js"
+import historicoMediacoesRoutes from "./routes/historico-mediacoes-routes.js"
 
 const app = express()
 
@@ -16,5 +17,6 @@ app.use(express.urlencoded({ extended: true }))
 app.use(homeRoutes)
 app.use(processosRoutes)
 app.use(mediacoesRoutes)
+app.use(historicoMediacoesRoutes)
 
 export default app
