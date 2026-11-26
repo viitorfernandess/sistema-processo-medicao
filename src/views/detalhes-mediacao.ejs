@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Mediação</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Detalhes da Mediação</h1>
+        <p>Consulte as informações do processo e acompanhe o histórico da mediação.</p>
+    </header>
+
+    <main>
+
+        <section class="detalhes-card">
+            <h2>Dados do processo</h2>
+
+            <p><strong>Número do processo:</strong> <%= processo.numero_processo %></p>
+
+            <p><strong>Registro de entrada:</strong>
+                <%= new Date(processo.registro_entrada).toLocaleDateString("pt-BR", { timeZone: "UTC" }) %>
+            </p>
+
+            <p><strong>Situação:</strong> <%= processo.contatado %></p>
+        </section>
+
+        <section class="detalhes-card">
+            <h2>Dados da mediação</h2>
+
+            <p><strong>Número do caso:</strong> <%= mediacao.numero_caso %></p>
+
+            <p><strong>Data de início:</strong>
+                <%= new Date(mediacao.data_inicio).toLocaleDateString("pt-BR", { timeZone: "UTC" }) %>
+            </p>
+
+            <p><strong>Partes:</strong> <%= mediacao.partes_mediandos %></p>
+
+            <p><strong>Resultado da mediação:</strong>
+                <%= mediacao.resultado_mediacao || "Não informado" %>
+            </p>
+
+            <p><strong>Tipo de informação final:</strong>
+                <%= mediacao.tipo_informacao_final || "Não informado" %>
+            </p>
+
+            <p><strong>Link da informação final:</strong>
+                <% if (mediacao.link_informacao_final) { %>
+                    <a href="<%= mediacao.link_informacao_final %>" target="_blank" rel="noopener noreferrer">
+                        Acessar link
+                    </a>
+                <% } else { %>
+                    Não informado
+                <% } %>
+            </p>
+
+            <p><strong>Grupo:</strong>
+                <%= mediacao.grupo || "Não informado" %>
+            </p>
+
+            <a href="/mediacoes/<%= mediacao.id %>/editar" class="btn-editar">
+                Editar mediação
+            </a>
+        </section>
+
+       <section class="detalhes-card">
+            <h2>Histórico de atualizações</h2>
+
+            <% if (historico.length > 0) { %>
+
+                <% historico.forEach(registro => { %>
+
+                    <article>
+                        <p>
+                            <strong>Data da atualização:</strong>
+                            <%= new Date(registro.data_atualizacao).toLocaleDateString("pt-BR", { timeZone: "UTC" }) %>
+                        </p>
+
+                        <p>
+                            <strong>Data do registro:</strong>
+                            <%= new Date(registro.data_registro).toLocaleString("pt-BR") %>
+                        </p>
+
+                        <p><strong>Descrição:</strong></p>
+                        <p><%= registro.descricao %></p>
+                    </article>
+
+                    <hr>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <p>Nenhuma atualização registrada até o momento.</p>
+
+            <% } %>
+
+        </section>
+
+        <section class="detalhes-card">
+            <h2>Adicionar atualização</h2>
+
+            <form action="/historico-mediacoes" method="POST" class="form-atualizacao">
+
+                <input
+                    type="hidden"
+                    name="mediacao_id"
+                    value="<%= mediacao.id %>"
+                >
+
+                <div class="form-group">
+                    <label for="data_atualizacao">Data da atualização</label>
+                    <input
+                        type="date"
+                        id="data_atualizacao"
+                        name="data_atualizacao"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        rows="5"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit">Registrar atualização</button>
+
+            </form>
+        </section>
+
+        <a href="/processos" class="btn-voltar">
+            Voltar para consulta de processos
+        </a>
+
+    </main>
+
+</body>
+</html>

@@ -63,6 +63,9 @@
         Editar mediação
     </a>
 <% } %>
+<a href="/mediacoes/<%= processo.mediacao_id %>/detalhes" class="btn-detalhes">
+    Ver detalhes
+</a>
     
     <form class="form-exclusao" action="/processos/<%= processo.id %>/excluir" method="POST" style="display: inline;">
         <button type="submit" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir este processo?')">

@@ -294,3 +294,94 @@ main form.form-exclusao {
     box-shadow: none;
     display: inline;
 }
+
+
+/* Página de detalhes da mediação */
+
+.detalhes-card {
+    background-color: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.detalhes-card h2 {
+    color: #1e3a5f;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e1e6ec;
+}
+
+.detalhes-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.detalhes-card strong {
+    color: #263445;
+}
+
+.detalhes-card article {
+    background-color: #f3f5f8;
+    padding: 20px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    border-left: 4px solid #1e3a5f;
+}
+
+.detalhes-card article p:last-child {
+    margin-bottom: 0;
+}
+
+.detalhes-card article hr {
+    display: none;
+}
+
+/* Formulário de atualização */
+
+.detalhes-card .form-atualizacao {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Botão voltar */
+
+.btn-voltar {
+    display: inline-block;
+    background-color: #526477;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.btn-voltar:hover {
+    background-color: #394b5e;
+}
+
+/* Botão de detalhes */
+
+.btn-detalhes {
+    display: inline-block;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-detalhes:hover {
+    background-color: #294f7c;
+}
+
