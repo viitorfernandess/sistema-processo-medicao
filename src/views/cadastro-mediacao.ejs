@@ -50,58 +50,42 @@
     >
         <option value="">Selecione</option>
 
-        <option value="Concluídos com acordo"
-            <%= mediacao && mediacao.resultado_mediacao === "Concluídos com acordo" ? "selected" : "" %>>
-            Concluídos com acordo
-        </option>
+<option value="Concluído com acordo" <%=mediacao && mediacao.resultado_mediacao==="Concluído com acordo" ? "selected"
+    : "" %>>
+    Concluído com acordo
+</option>
 
-        <option value="Concluídos sem transformação"
-            <%= mediacao && mediacao.resultado_mediacao === "Concluídos sem transformação" ? "selected" : "" %>>
-            Concluídos sem transformação
-        </option>
+<option value="Concluído sem acordo" <%=mediacao && mediacao.resultado_mediacao==="Concluído sem acordo" ? "selected"
+    : "" %>>
+    Concluído sem acordo
+</option>
 
-        <option value="Concluídos com parcial transformação"
-            <%= mediacao && mediacao.resultado_mediacao === "Concluídos com parcial transformação" ? "selected" : "" %>>
-            Concluídos com parcial transformação
-        </option>
+<option value="Concluído sem transformação" <%=mediacao && mediacao.resultado_mediacao==="Concluído sem transformação"
+    ? "selected" : "" %>>
+    Concluído sem transformação
+</option>
 
-        <option value="Desistência com transformação"
-            <%= mediacao && mediacao.resultado_mediacao === "Desistência com transformação" ? "selected" : "" %>>
-            Desistência com transformação
-        </option>
+<option value="Concluído com parcial transformação" <%=mediacao &&
+    mediacao.resultado_mediacao==="Concluído com parcial transformação" ? "selected" : "" %>>
+    Concluído com parcial transformação
+</option>
 
-        <option value="Desistência sem transformação"
-            <%= mediacao && mediacao.resultado_mediacao === "Desistência sem transformação" ? "selected" : "" %>>
-            Desistência sem transformação
-        </option>
+<option value="Desistência com transformação" <%=mediacao &&
+    mediacao.resultado_mediacao==="Desistência com transformação" ? "selected" : "" %>>
+    Desistência com transformação
+</option>
 
-        <option value="Casos com êxito em mediação"
-            <%= mediacao && mediacao.resultado_mediacao === "Casos com êxito em mediação" ? "selected" : "" %>>
-            Casos com êxito em mediação
-        </option>
+<option value="Desistência sem transformação" <%=mediacao &&
+    mediacao.resultado_mediacao==="Desistência sem transformação" ? "selected" : "" %>>
+    Desistência sem transformação
+</option>
+
+<option value="Não adesão" <%=mediacao && mediacao.resultado_mediacao==="Não adesão" ? "selected" : "" %>>
+    Não adesão
+</option>
     </select>
 </div>
             <div class="form-group">
-    <label for="tipo_informacao_final">
-        Tipo de informação final
-    </label>
-    <select
-        id="tipo_informacao_final"
-        name="tipo_informacao_final"
-    >
-        <option value="">Selecione</option>
-
-        <option value="Informação A"
-            <%= mediacao && mediacao.tipo_informacao_final === "Informação A" ? "selected" : "" %>>
-            Informação A
-        </option>
-
-        <option value="Informação B"
-            <%= mediacao && mediacao.tipo_informacao_final === "Informação B" ? "selected" : "" %>>
-            Informação B
-        </option>
-    </select>
-</div>
                 </select>
             </div>
 

@@ -10,7 +10,6 @@ const create = async (dadosMediacao) => {
     const dadosNormalizados = {
         ...dadosMediacao,
         resultado_mediacao: dadosMediacao.resultado_mediacao || null,
-        tipo_informacao_final: dadosMediacao.tipo_informacao_final || null
     }
 
     const mediacao = await mediacoesRepository.create(dadosNormalizados)

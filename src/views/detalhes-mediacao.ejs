@@ -43,10 +43,6 @@
                 <%= mediacao.resultado_mediacao || "Não informado" %>
             </p>
 
-            <p><strong>Tipo de informação final:</strong>
-                <%= mediacao.tipo_informacao_final || "Não informado" %>
-            </p>
-
             <p><strong>Link da informação final:</strong>
                 <% if (mediacao.link_informacao_final) { %>
                     <a href="<%= mediacao.link_informacao_final %>" target="_blank" rel="noopener noreferrer">
