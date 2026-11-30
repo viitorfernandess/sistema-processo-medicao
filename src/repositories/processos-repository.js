@@ -215,9 +215,21 @@ const deleteById = async (id) => {
 
     const values = [id]
 
-    const result = await database.query(query,values)
+    const result = await database.query(query, values)
 
     return result.rows[0]
+}
+
+const countNotInMediation = async () => {
+    const query = `
+    SELECT COUNT(*)
+    FROM processos
+    WHERE contatado IS DISTINCT FROM 'Mediação'
+    `
+
+    const result = await database.query(query)
+
+    return result.rows[0].count
 }
 
 export default {
@@ -229,5 +241,6 @@ export default {
     countInMediation,
     findById,
     update,
-    deleteById
+    deleteById,
+    countNotInMediation
 }

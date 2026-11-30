@@ -88,9 +88,62 @@ const findById = async (id) => {
     return result.rows[0]
 }
 
+const countAll = async () => {
+    const query = `
+SELECT COUNT(*)
+FROM mediacoes
+`
+
+    const result = await database.query(query)
+
+    return result.rows[0].count
+}
+
+const countClosed = async () => {
+    const query = `
+    SELECT COUNT(*)
+    FROM mediacoes
+    WHERE link_informacao_final IS NOT NULL
+    AND link_informacao_final <> ''
+    `
+
+    const result = await database.query(query)
+
+    return result.rows[0].count
+}
+
+const countInProgress = async () => {
+    const query = `
+    SELECT COUNT(*)
+    FROM mediacoes
+    WHERE link_informacao_final
+    OR link_informacao_final = ''
+  `
+
+    const result = await database.query(query)
+
+    return result.rows
+}
+
+const countByResult = async () => {
+    const query = `
+    SELECT 
+    resultado_mediacao,
+    COUNT(*) AS quantidade
+    FROM mediacoes
+    GROUP BY resultado_mediacao
+    `
+
+    const result = await database.query(query)
+}
+
 export default {
     findByProcessoId,
     create,
     update,
-    findById
+    findById,
+    countAll,
+    countClosed,
+    countInProgress,
+    countByResult
 }
