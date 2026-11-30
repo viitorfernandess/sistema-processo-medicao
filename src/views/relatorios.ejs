@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Processos e Mediações</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Relatório de Processos e Mediações</h1>
+        <p>Dados consolidados de todos os registros do sistema.</p>
+    </header>
+
+    <main class="container">
+
+        <section>
+            <h2>1. Processos</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Indicador</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Total de processos cadastrados</td>
+                        <td><%= relatorio.totalProcessos %></td>
+                    </tr>
+
+                    <tr>
+                        <td>Processos em mediação</td>
+                        <td><%= relatorio.processosEmMediacao %></td>
+                    </tr>
+
+                    <tr>
+                        <td>Processos não encaminhados para mediação</td>
+                        <td><%= relatorio.processosNaoEncaminhados %></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>2. Mediações</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resultado</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Total de mediações cadastradas</td>
+                        <td><%= relatorio.totalMediacoes %></td>
+                    </tr>
+
+                    <% 
+                        const resultados = [
+                            "Concluído com acordo",
+                            "Concluído sem acordo",
+                            "Concluído sem transformação",
+                            "Concluído com parcial transformação",
+                            "Desistência com transformação",
+                            "Desistência sem transformação",
+                            "Não adesão"
+                        ]
+                    %>
+
+                    <% resultados.forEach(resultado => { %>
+
+                        <% 
+                            const registro = relatorio.resultadosMediacoes.find(
+                                item => item.resultado_mediacao === resultado
+                            )
+                        %>
+
+                        <tr>
+                            <td><%= resultado %></td>
+                            <td><%= registro ? registro.quantidade : 0 %></td>
+                        </tr>
+
+                    <% }) %>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>3. Situação das mediações</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Situação</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Casos encerrados</td>
+                        <td><%= relatorio.casosEncerrados %></td>
+                    </tr>
+
+                    <tr>
+                        <td>Casos em andamento</td>
+                        <td><%= relatorio.casosEmAndamento %></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <a href="/" class="btn-voltar">Voltar</a>
+
+    </main>
+
+</body>
+</html>

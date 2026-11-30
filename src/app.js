@@ -3,6 +3,7 @@ import homeRoutes from "./routes/home-routes.js"
 import processosRoutes from "./routes/processos-routes.js"
 import mediacoesRoutes from "./routes/mediacoes-routes.js"
 import historicoMediacoesRoutes from "./routes/historico-mediacoes-routes.js"
+import relatoriosRoutes from "./routes/relatorios-routes.js"
 
 const app = express()
 
@@ -18,5 +19,6 @@ app.use(homeRoutes)
 app.use(processosRoutes)
 app.use(mediacoesRoutes)
 app.use(historicoMediacoesRoutes)
+app.use(relatoriosRoutes)
 
 export default app

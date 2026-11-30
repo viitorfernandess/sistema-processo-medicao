@@ -114,15 +114,15 @@ const countClosed = async () => {
 
 const countInProgress = async () => {
     const query = `
-    SELECT COUNT(*)
-    FROM mediacoes
-    WHERE link_informacao_final
-    OR link_informacao_final = ''
-  `
+        SELECT COUNT(*)
+        FROM mediacoes
+        WHERE link_informacao_final IS NULL
+           OR link_informacao_final = ''
+    `
 
     const result = await database.query(query)
 
-    return result.rows
+    return result.rows[0].count
 }
 
 const countByResult = async () => {
@@ -135,6 +135,8 @@ const countByResult = async () => {
     `
 
     const result = await database.query(query)
+
+    return result.rows
 }
 
 export default {
