@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -14,12 +15,12 @@
         <p>Dados consolidados de todos os registros do sistema.</p>
     </header>
 
-    <main class="container">
+    <main class="container relatorio-container">
 
-        <section>
+        <section class="relatorio-card">
             <h2>1. Processos</h2>
 
-            <table>
+            <table class="tabela-relatorio">
                 <thead>
                     <tr>
                         <th>Indicador</th>
@@ -46,10 +47,10 @@
             </table>
         </section>
 
-        <section>
+        <section class="relatorio-card">
             <h2>2. Mediações</h2>
 
-            <table>
+            <table class="tabela-relatorio">
                 <thead>
                     <tr>
                         <th>Resultado</th>
@@ -63,7 +64,7 @@
                         <td><%= relatorio.totalMediacoes %></td>
                     </tr>
 
-                    <% 
+                    <%
                         const resultados = [
                             "Concluído com acordo",
                             "Concluído sem acordo",
@@ -77,7 +78,7 @@
 
                     <% resultados.forEach(resultado => { %>
 
-                        <% 
+                        <%
                             const registro = relatorio.resultadosMediacoes.find(
                                 item => item.resultado_mediacao === resultado
                             )
@@ -93,10 +94,10 @@
             </table>
         </section>
 
-        <section>
+        <section class="relatorio-card">
             <h2>3. Situação das mediações</h2>
 
-            <table>
+            <table class="tabela-relatorio">
                 <thead>
                     <tr>
                         <th>Situação</th>

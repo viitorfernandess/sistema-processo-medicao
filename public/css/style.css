@@ -385,3 +385,77 @@ main form.form-exclusao {
     background-color: #294f7c;
 }
 
+
+
+/* Página de relatórios */
+
+.relatorio-container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.relatorio-card {
+    background-color: #ffffff;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    border: 1px solid #e8ebef;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.relatorio-card h2 {
+    color: #263b53;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.tabela-relatorio {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: none;
+}
+
+.tabela-relatorio th {
+    background-color: #f5f7f9;
+    color: #526477;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e8ebef;
+}
+
+.tabela-relatorio td {
+    color: #384656;
+    font-size: 14px;
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.tabela-relatorio tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.tabela-relatorio tbody tr:hover {
+    background-color: #fafbfc;
+}
+
+.tabela-relatorio th:last-child,
+.tabela-relatorio td:last-child {
+    width: 140px;
+    text-align: center;
+}
+
+.tabela-relatorio tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.relatorio-container .btn-voltar {
+    margin-top: 5px;
+}
+
+
