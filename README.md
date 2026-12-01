@@ -27,8 +27,8 @@ Sistema desenvolvido para organizar e gerenciar processos e mediações, substit
 A aplicação utiliza uma organização em camadas:
 
 - **Routes:** definição das rotas da aplicação.
-- **Controllers:** recebimento das requisições e respostas.
-- **Services:** regras de negócio.
+- **Controllers:** recebimento das requisições e envio das respostas.
+- **Services:** implementação das regras de negócio.
 - **Repositories:** comunicação com o banco de dados.
 - **Views:** páginas desenvolvidas com EJS.
 
@@ -37,13 +37,13 @@ A aplicação utiliza uma organização em camadas:
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/viitorfernandess/sistema-processo-medicao.git
+git clone https://github.com/viitorfernandess/sistema-processo-mediacao.git
 ```
 
 ### 2. Acessar a pasta do projeto
 
 ```bash
-cd sistema-processo-medicao
+cd sistema-processo-mediacao
 ```
 
 ### 3. Instalar as dependências
@@ -56,7 +56,7 @@ npm install
 
 Crie um banco de dados PostgreSQL vazio.
 
-Em seguida, abra o arquivo `schema.sql` no Beekeeper Studio, conectado ao banco recém-criado, e execute o conteúdo para criar as tabelas e suas respectivas relações.
+Em seguida, abra o arquivo `schema.sql` no Beekeeper Studio, conecte-se ao banco recém-criado e execute o conteúdo do arquivo para criar as tabelas e seus relacionamentos.
 
 ### 5. Configurar as variáveis de ambiente
 
@@ -83,9 +83,7 @@ npm run dev
 
 A aplicação estará disponível em:
 
-```text
 http://localhost:3000
-```
 
 ## Banco de dados
 
@@ -100,5 +98,7 @@ A estrutura do banco de dados está documentada no arquivo `schema.sql`.
 ## Objetivo do projeto
 
 Desenvolver uma aplicação para centralizar informações, facilitar o acompanhamento dos processos e mediações e reduzir a dependência de controles manuais em planilhas.
+
+---
 
 **Desenvolvido por Vitor Azevedo Fernandes.**
