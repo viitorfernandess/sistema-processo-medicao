@@ -1,4 +1,8 @@
 import express from "express"
+import session from "express-session"
+import connectPgSimple from "connect-pg-simple"
+import database from "./config/database.js"
+
 import homeRoutes from "./routes/home-routes.js"
 import processosRoutes from "./routes/processos-routes.js"
 import mediacoesRoutes from "./routes/mediacoes-routes.js"
