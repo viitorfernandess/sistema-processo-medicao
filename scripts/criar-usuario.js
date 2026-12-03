@@ -15,7 +15,7 @@ async function criarUsuario() {
         const senha = await rl.question("Senha: ")
 
         if (!nome.trim() || !email.trim() || !senha) {
-            console.log("Todos os cammpos são obrigatórios.")
+            console.log("Todos os campos são obrigatórios.")
             return
 
         }

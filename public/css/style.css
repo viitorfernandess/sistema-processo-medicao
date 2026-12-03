@@ -458,29 +458,28 @@ main form.form-exclusao {
     margin-top: 5px;
 }
 
-```css
 /* Página de login */
 
-body {
+.pagina-login {
     margin: 0;
     min-height: 100vh;
     background-color: #f1f4f8;
     font-family: Arial, sans-serif;
 }
 
-header {
+.pagina-login header {
     background-color: #1e3a5f;
     color: white;
     padding: 20px;
     text-align: center;
 }
 
-header h1 {
+.pagina-login header h1 {
     margin: 0;
     font-size: 24px;
 }
 
-main {
+.pagina-login main {
     width: 100%;
     max-width: 400px;
     margin: 70px auto;
@@ -491,25 +490,25 @@ main {
     box-sizing: border-box;
 }
 
-main h2 {
+.pagina-login main h2 {
     color: #1e3a5f;
     text-align: center;
     margin-top: 0;
     margin-bottom: 25px;
 }
 
-form {
+.pagina-login form {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-form label {
+.pagina-login form label {
     color: #333;
     font-weight: bold;
 }
 
-form input {
+.pagina-login form input {
     padding: 11px;
     border: 1px solid #ccc;
     border-radius: 5px;
@@ -517,12 +516,12 @@ form input {
     margin-bottom: 8px;
 }
 
-form input:focus {
+.pagina-login form input:focus {
     outline: none;
     border-color: #1e3a5f;
 }
 
-form button {
+.pagina-login form button {
     background-color: #1e3a5f;
     color: white;
     padding: 12px;
@@ -533,11 +532,11 @@ form button {
     margin-top: 10px;
 }
 
-form button:hover {
+.pagina-login form button:hover {
     background-color: #294e7c;
 }
 
-.mensagem-erro {
+.pagina-login .mensagem-erro {
     background-color: #fce8e8;
     color: #b42318;
     padding: 10px;
@@ -545,6 +544,25 @@ form button:hover {
     text-align: center;
     margin-bottom: 15px;
 }
-```
 
+.botao-sair {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    top: auto;
+    margin: 0;
+    z-index: 9999;
+}
 
+.botao-sair button {
+    background-color: #c75c5c;
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.botao-sair button:hover {
+    background-color: #b34848;
+}
