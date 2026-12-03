@@ -44,7 +44,14 @@ const logout = (req, res) => {
     })
 }
 
+const showLogin = (req, res) => {
+    return res.render("login", {
+        erro: null
+    })
+}
+
 export default {
     login,
-    logout
+    logout,
+    showLogin
 }
