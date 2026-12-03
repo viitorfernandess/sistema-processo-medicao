@@ -26,6 +26,25 @@ const login = async (req, res) => {
     }
 }
 
+const logout = (req, res) => {
+
+    req.session.destroy((error) => {
+        if (error) {
+            return res.status(500).send("Erro ao encerrar sessão.")
+        }
+
+        res.clearCookie("connect.sid", {
+            path: "/",
+            httpOnly: true,
+            sameSite: "lax",
+            secure: process.env.NODE_ENV === "production"
+        })
+
+        return res.redirect("/login")
+    })
+}
+
 export default {
-    login
+    login,
+    logout
 }
