@@ -1,9 +1,9 @@
-
 import express from "express"
 import session from "express-session"
 import connectPgSimple from "connect-pg-simple"
 import database from "./config/database.js"
 
+import ensureAuthenticated from "./middleware/ensure-authenticated.js"
 import homeRoutes from "./routes/home-routes.js"
 import processosRoutes from "./routes/processos-routes.js"
 import mediacoesRoutes from "./routes/mediacoes-routes.js"
@@ -42,6 +42,9 @@ app.use(session({
 }))
 
 app.use(authRoutes)
+
+app.use(ensureAuthenticated)
+
 app.use(homeRoutes)
 app.use(processosRoutes)
 app.use(mediacoesRoutes)
