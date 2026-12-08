@@ -14,13 +14,13 @@ const login = async (req, res) => {
 
         req.session.save((error) => {
             if (error) {
-                return res.status(500).send("Erro ao iniciiar sessão.")
+                return res.status(500).send("Erro ao iniciar sessão.")
             }
 
             return res.redirect("/")
         })
     } catch (error) {
-        return res.status(401).render("auth/login", {
+        return res.status(401).render("login", {
             erro: error.message
         })
     }
