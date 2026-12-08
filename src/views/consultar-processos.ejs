@@ -10,9 +10,11 @@
 
 <body>
 
-    <header>
+    <header class="header-interno">
         <h1>Consultar Processos</h1>
         <p>Consulte os processos cadastrados no sistema.</p>
+
+        <a href="/" class="btn-voltar-inicio">Voltar ao início</a>
     </header>
 
     <main>
@@ -24,66 +26,70 @@
         </form>
 
         <table>
-           <thead>
-    <tr>
-        <th>Ordem</th>
-        <th>Data de cadastro</th>
-        <th>Número do processo</th>
-        <th>Situação</th>
-        <th>Ações</th>
-    </tr>
-</thead>
+            <thead>
+                <tr>
+                    <th>Ordem</th>
+                    <th>Data de cadastro</th>
+                    <th>Número do processo</th>
+                    <th>Situação</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
 
-<tbody>
-    <% if (processos.length > 0) { %>
+            <tbody>
+                <% if (processos.length> 0) { %>
 
-        <% processos.forEach((processo) => { %>
-            <tr>
-                <td>
-                    <%= processo.id %>
-                </td>
+                    <% processos.forEach((processo)=> { %>
+                        <tr>
+                            <td>
+                                <%= processo.id %>
+                            </td>
 
-                <td>
-                    <%= new Date(processo.registro_entrada).toLocaleDateString("pt-BR", { timeZone: "UTC" }) %>
-                </td>
+                            <td>
+                                <%= new Date(processo.registro_entrada).toLocaleDateString("pt-BR", { timeZone: "UTC" })
+                                    %>
+                            </td>
 
-                <td>
-                    <%= processo.numero_processo %>
-                </td>
+                            <td>
+                                <%= processo.numero_processo %>
+                            </td>
 
-                <td>
-                    <%= processo.contatado %>
-                </td>
+                            <td>
+                                <%= processo.contatado %>
+                            </td>
 
-                <td>
-   <a href="/processos/<%= processo.id %>/editar" class="btn-editar">Editar processo</a>
+                            <td>
+                                <a href="/processos/<%= processo.id %>/editar" class="btn-editar">Editar processo</a>
 
-<% if (processo.mediacao_id) { %>
-    <a href="/mediacoes/<%= processo.mediacao_id %>/editar" class="btn-editar">
-        Editar mediação
-    </a>
-<% } %>
-<a href="/mediacoes/<%= processo.mediacao_id %>/detalhes" class="btn-detalhes">
-    Ver detalhes
-</a>
-    
-    <form class="form-exclusao" action="/processos/<%= processo.id %>/excluir" method="POST" style="display: inline;">
-        <button type="submit" class="btn-excluir" onclick="return confirm('Tem certeza que deseja excluir este processo?')">
-            Excluir
-        </button>
-    </form>
-    </td>
-            </tr>
-        <% }) %>
+                                <% if (processo.mediacao_id) { %>
+                                    <a href="/mediacoes/<%= processo.mediacao_id %>/editar" class="btn-editar">
+                                        Editar mediação
+                                    </a>
+                                    <% } %>
 
-    <% } else { %>
+                                        <a href="/mediacoes/<%= processo.mediacao_id %>/detalhes" class="btn-detalhes">
+                                            Ver detalhes
+                                        </a>
 
-        <tr>
-            <td colspan="5">Nenhum processo encontrado.</td>
-        </tr>
+                                        <form class="form-exclusao" action="/processos/<%= processo.id %>/excluir"
+                                            method="POST" style="display: inline;">
+                                            <button type="submit" class="btn-excluir"
+                                                onclick="return confirm('Tem certeza que deseja excluir este processo?')">
+                                                Excluir
+                                            </button>
+                                        </form>
+                            </td>
+                        </tr>
+                        <% }) %>
 
-    <% } %>
-</tbody>
+                            <% } else { %>
+
+                                <tr>
+                                    <td colspan="5">Nenhum processo encontrado.</td>
+                                </tr>
+
+                                <% } %>
+            </tbody>
         </table>
 
     </main>

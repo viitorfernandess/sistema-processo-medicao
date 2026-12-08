@@ -566,3 +566,25 @@ main form.form-exclusao {
 .botao-sair button:hover {
     background-color: #b34848;
 }
+
+/* Cabeçalho das páginas internas */
+.header-interno {
+    position: relative;
+}
+
+/* Botão para retornar à página inicial */
+.btn-voltar-inicio {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: white;
+    color: #1e3a5f;
+    padding: 9px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-voltar-inicio:hover {
+    background-color: #e5eaf0;
+}
