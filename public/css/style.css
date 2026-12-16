@@ -588,3 +588,24 @@ main form.form-exclusao {
 .btn-voltar-inicio:hover {
     background-color: #e5eaf0;
 }
+
+/* Links de informações na página de detalhes */
+
+.detalhes-card a:not(.btn-editar) {
+    background: none;
+    color: #1e5a91;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: normal;
+    text-decoration: underline;
+    min-width: auto;
+    margin: 0;
+    display: inline;
+}
+
+.detalhes-card a:not(.btn-editar):hover {
+    background: none;
+    color: #163d61;
+}

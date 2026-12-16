@@ -16,17 +16,42 @@
 
     <main>
 
-        <section class="detalhes-card">
-            <h2>Dados do processo</h2>
+<section class="detalhes-card">
+    <h2>Dados do processo</h2>
 
-            <p><strong>Número do processo:</strong> <%= processo.numero_processo %></p>
+    <p><strong>Número do processo:</strong>
+        <%= processo.numero_processo %>
+    </p>
 
-            <p><strong>Registro de entrada:</strong>
-                <%= new Date(processo.registro_entrada).toLocaleDateString("pt-BR", { timeZone: "UTC" }) %>
-            </p>
+    <p><strong>Registro de entrada:</strong>
+        <%= new Date(processo.registro_entrada).toLocaleDateString("pt-BR", { timeZone: "UTC" }) %>
+    </p>
 
-            <p><strong>Situação:</strong> <%= processo.contatado %></p>
-        </section>
+    <p><strong>Situação:</strong>
+        <%= processo.contatado %>
+    </p>
+
+    <p><strong>Informação A:</strong>
+        <% if (processo.link_informacao_a) { %>
+            <a href="<%= processo.link_informacao_a %>" target="_blank" rel="noopener noreferrer">
+                Acessar link
+            </a>
+            <% } else { %>
+                Não informado
+                <% } %>
+    </p>
+
+    <p><strong>Informação B:</strong>
+        <% if (processo.link_informacao_b) { %>
+            <a href="<%= processo.link_informacao_b %>" target="_blank" rel="noopener noreferrer">
+                Acessar link
+            </a>
+            <% } else { %>
+                Não informado
+                <% } %>
+    </p>
+</section>
+
 
         <section class="detalhes-card">
             <h2>Dados da mediação</h2>
