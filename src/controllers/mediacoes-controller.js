@@ -56,17 +56,21 @@ const update = async (req, res) => {
 }
 
 const details = async (req, res) => {
-    const id = req.params.id
+    const processoId = req.params.id
 
-    const mediacao = await mediacoesService.findById(id)
+    const processo = await processosService.findById(processoId)
 
-    if (!mediacao) {
+    if (!processo) {
         return res.redirect("/processos")
     }
 
-    const processo = await processosService.findById(mediacao.processo_id)
+    const mediacao = await mediacoesService.findByProcessoId(processoId)
 
-    const historico = await historicoMediacoesController.findByMediacaoId(id)
+    let historico = []
+
+    if (mediacao) {
+        historico = await historicoMediacoesController.findByMediacaoId(mediacao.id)
+    }
 
     return res.render("detalhes-mediacao", {
         mediacao,

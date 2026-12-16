@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes da Mediação</title>
+    <title>Detalhes do Processo</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
     <header>
-        <h1>Detalhes da Mediação</h1>
-        <p>Consulte as informações do processo e acompanhe o histórico da mediação.</p>
+        <h1>Detalhes do Processo</h1>
+        <p>Consulte as informações e os detalhes do processo.</p>
     </header>
 
     <main>
@@ -52,7 +52,7 @@
     </p>
 </section>
 
-
+<% if (mediacao) { %>
         <section class="detalhes-card">
             <h2>Dados da mediação</h2>
 
@@ -86,7 +86,9 @@
                 Editar mediação
             </a>
         </section>
+<% } %>
 
+<% if (mediacao) { %>
        <section class="detalhes-card">
             <h2>Histórico de atualizações</h2>
 
@@ -120,7 +122,9 @@
             <% } %>
 
         </section>
+<% } %>
 
+<% if (mediacao) { %>
         <section class="detalhes-card">
             <h2>Adicionar atualização</h2>
 
@@ -156,7 +160,7 @@
 
             </form>
         </section>
-
+<% } %>
         <a href="/processos" class="btn-voltar">
             Voltar para consulta de processos
         </a>
