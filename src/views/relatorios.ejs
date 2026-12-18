@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -14,9 +13,9 @@
         <h1>Relatório de Processos e Mediações</h1>
         <p>Dados consolidados de todos os registros do sistema.</p>
         <p>
-    Gerado em:
-    <%= dataGeracao.toLocaleString("pt-BR") %>
-</p>
+            Gerado em:
+            <%= dataGeracao.toLocaleString("pt-BR") %>
+        </p>
     </header>
 
     <main class="container relatorio-container">
@@ -44,9 +43,16 @@
                     </tr>
 
                     <tr>
-                        <td>Processos não encaminhados para mediação</td>
+                        <td>Casos sem êxito</td>
                         <td><%= relatorio.processosNaoEncaminhados %></td>
                     </tr>
+
+                    <% relatorio.casosPorMotivo.forEach(item => { %>
+                        <tr>
+                            <td>— <%= item.motivo_sem_exito %></td>
+                            <td><%= item.quantidade %></td>
+                        </tr>
+                    <% }) %>
                 </tbody>
             </table>
         </section>
@@ -129,3 +135,4 @@
 
 </body>
 </html>
+

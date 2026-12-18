@@ -224,12 +224,28 @@ const countNotInMediation = async () => {
     const query = `
     SELECT COUNT(*)
     FROM processos
-    WHERE contatado IS DISTINCT FROM 'Mediação'
+    WHERE contatado = 'Caso sem êxito'
     `
 
     const result = await database.query(query)
 
     return result.rows[0].count
+}
+
+const countByReason = async () => {
+    const query = `
+    SELECT
+        motivo_sem_exito,
+        COUNT(*) AS quantidade
+    FROM processos
+    WHERE contatado = 'Caso sem êxito'
+    GROUP BY motivo_sem_exito
+    ORDER BY motivo_sem_exito
+    `
+
+    const result = await database.query(query)
+
+    return result.rows
 }
 
 export default {
@@ -242,5 +258,6 @@ export default {
     findById,
     update,
     deleteById,
-    countNotInMediation
+    countNotInMediation,
+    countByReason
 }

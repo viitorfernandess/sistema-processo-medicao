@@ -5,6 +5,7 @@ const getReport = async () => {
     const totalProcessos = await processosRepository.countAll()
     const processosEmMediacao = await processosRepository.countInMediation()
     const processosNaoEncaminhados = await processosRepository.countNotInMediation()
+    const casosPorMotivo = await processosRepository.countByReason()
 
     const totalMediacoes = await mediacoesRepository.countAll()
     const casosEncerrados = await mediacoesRepository.countClosed()
@@ -18,7 +19,8 @@ const getReport = async () => {
         totalMediacoes,
         casosEncerrados,
         casosEmAndamento,
-        resultadosMediacoes
+        resultadosMediacoes,
+        casosPorMotivo
     }
 }
 
